@@ -1,0 +1,26 @@
+[window]
+padding = { x = 12, y = 12 }
+opacity = 0.85
+blur = true
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+size = 11.0
+
+[colors.primary]
+background = "#1e1e2e" # Base oscura estilo Mokka
+foreground = "#cdd6f4" # Texto claro suave
+
+[colors.normal]
+black = "#45475a"
+red = "#f38ba8"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+blue = "#89b4fa"
+magenta = "#f5c2e7"
+cyan = "#94e2d5"
+white = "#bac272"
+
+[terminal.shell]
+program = "/usr/bin/fish"

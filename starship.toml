@@ -1,0 +1,75 @@
+palette = "mokka"
+
+# 1. El Formato (Tu línea con unos ajustes de espacios)
+format = """[](surface0)$os$username$hostname[](bg:peach fg:surface0)$directory[](fg:peach bg:green)$git_branch$git_status[](fg:green bg:blue)$nodejs$python[](fg:blue bg:surface1)$time[ ](fg:surface1)
+$character"""
+
+# 2. La Paleta
+[palettes.mokka]
+surface0 = "#313244"
+surface1 = "#45475a"
+peach = "#fab387"
+green = "#a6e3a1"
+blue = "#89b4fa"
+
+# 3. Mostrar USUARIO y HOST (Esto es lo que te faltaba)
+[username]
+show_always = true
+style_user = "bg:surface0 fg:text bold"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bg:surface0 fg:text bold"
+format = "[@$hostname]($style)"
+disabled = false
+
+[directory]
+style = "bg:peach fg:surface0"
+format = "[ $path ]($style)"
+
+[git_branch]
+symbol = " "
+style = "bg:green fg:surface0 bold"
+format = "[[ $symbol $branch ]($style)]($style)"
+
+# 4. Forzar versiones de NODE y PYTHON
+[nodejs]
+symbol = " "
+style = "bg:blue fg:surface0"
+format = "[[ $symbol($version) ]($style)]($style)"
+disabled = false
+
+[python]
+symbol = " "
+style = "bg:blue fg:surface0"
+format = "[[ $symbol($version) (\\($virtualenv\\)) ]($style)]($style)"
+disabled = false
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:surface1 fg:text"
+format = "[[  $time ]($style)]($style)"
+
+[character]
+success_symbol = "[󰄛](bold magenta) "
+error_symbol = "[󰄛](bold red) "
+
+[git_status]
+style = "bg:green fg:surface0"
+format = "[[($all_status$ahead_behind)]($style)]($style)"
+
+# Modified como un "plus" (porque agregas cambios)
+modified = '[  $count ](fg:#ffff00 bg:green bold)'   # Amarillo neón
+# Staged (lo que ya está listo para commit)
+staged = '[  $count ](fg:#00ff00 bg:green bold)'     # Círculo verde (lleno)
+# Deleted
+deleted = '[  $count ](fg:#ff5555 bg:green bold)'    # Rojo
+# Untracked (archivos nuevos que git no conoce)
+untracked = '[  $count ](fg:#00ffff bg:green bold)'   # Cian
+
+# Sincronización
+ahead = '[ 󰶣 $count ](fg:surface0 bg:green)'
+behind = '[ 󰶡 $count ](fg:surface0 bg:green)'
+up_to_date = '[ 󰄬 ](fg:surface0 bg:green)'
